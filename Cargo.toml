@@ -1,0 +1,9 @@
+[package]
+name = "dod-gate-trial"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dev-dependencies]
+bolero = { version = "0.13", default-features = false, features = ["std"] }
+proptest = { version = "1", default-features = false, features = ["std"] }
