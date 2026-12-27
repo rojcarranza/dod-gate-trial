@@ -4,8 +4,24 @@ pub fn double(n: u32) -> u64 {
     u64::from(n) * 2
 }
 
-pub fn triple(n: u32) -> u64 {
-    u64::from(n) * 3
+/// A greeting that says which system it comes from.
+#[cfg(target_os = "linux")]
+pub fn greet(name: &str) -> String {
+    let mut text = String::from("Hello, ");
+    text.push_str(name);
+    text.push_str(", from ");
+    text.push_str("Linux");
+    text
+}
+
+/// A greeting that says which system it comes from.
+#[cfg(target_os = "macos")]
+pub fn greet(name: &str) -> String {
+    let mut text = String::from("Hello, ");
+    text.push_str(name);
+    text.push_str(", from ");
+    text.push_str("macOS");
+    text
 }
 
 #[cfg(test)]
@@ -16,7 +32,8 @@ mod tests {
     }
 
     #[test]
-    fn triples_two() {
-        assert_eq!(super::triple(2), 6);
+    fn greets_from_its_own_system() {
+        let greeting = super::greet("Ada");
+        assert!(["Hello, Ada, from Linux", "Hello, Ada, from macOS"].contains(&greeting.as_str()));
     }
 }
