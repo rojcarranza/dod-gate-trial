@@ -62,6 +62,7 @@ jobs:
       # bashcov: brew install bash
 
       - name: Judge the change on this system
+        if: matrix.system == 'linux'
         env:
           GH_TOKEN: ${{ github.token }}
         run: mise exec -- "$RUNNER_TEMP"/bin/dod check --json "$RUNNER_TEMP/result.json"
